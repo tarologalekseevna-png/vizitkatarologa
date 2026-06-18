@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: #100c08; color: #efe5d8; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: rgba(194,160,106,0.35); color: #fff; }
+  @keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(4%,3%); } 100% { transform: translate(0,0); } }
+  @keyframes drift2 { 0% { transform: translate(0,0); } 50% { transform: translate(-4%,-3%); } 100% { transform: translate(0,0); } }
+</style>
+</helmet>
+
+<div style="position:relative; min-height:100vh; background:#100c08; font-family:'PT Serif',Georgia,serif;">
+
+  <!-- ambient glows -->
+  <div style="position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;">
+    <div style="position:absolute; top:-12%; left:-8%; width:48vw; height:48vw; background:radial-gradient(circle, rgba(176,120,52,0.30), rgba(176,120,52,0) 62%); filter:blur(20px); animation:drift 22s ease-in-out infinite;"></div>
+    <div style="position:absolute; bottom:-14%; right:-10%; width:52vw; height:52vw; background:radial-gradient(circle, rgba(150,92,40,0.26), rgba(150,92,40,0) 62%); filter:blur(24px); animation:drift2 26s ease-in-out infinite;"></div>
+    <div style="position:absolute; top:38%; left:40%; width:40vw; height:40vw; background:radial-gradient(circle, rgba(110,70,35,0.18), rgba(110,70,35,0) 65%); filter:blur(30px); animation:drift 30s ease-in-out infinite;"></div>
+  </div>
+
+  <div style="position:relative; z-index:2;">
+
+    <!-- NAV -->
+    <nav style="position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(20,16,11,0.72); border-bottom:1px solid rgba(194,160,106,0.16);">
+      <div style="width:100%; max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+        <a href="#top" style="display:flex; flex-direction:column; gap:4px; line-height:1;">
+          <span style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:#d8c4a4; font-weight:600; white-space:nowrap;">Дарья Косарева</span>
+          <span style="font-family:'Manrope',sans-serif; font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:#a3917c; font-weight:500; white-space:nowrap;">Таролог · психолог · ЭОТ-терапевт</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:26px; flex-wrap:wrap;">
+          <a href="#about" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Обо мне</a>
+          <a href="#approach" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Подход</a>
+          <a href="#test" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Тест</a>
+          <a href="#services" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Услуги</a>
+          <a href="#reviews" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Отзывы</a>
+          <a href="#faq" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:#a3917c; white-space:nowrap;" style-hover="color:#e7d7bf;">Вопросы</a>
+          <a href="https://t.me/dar030" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; color:#1a130c; background:linear-gradient(135deg,#d8b878,#b0894f); padding:9px 18px; border-radius:2px; box-shadow:0 6px 20px rgba(180,120,52,0.28), inset 0 1px 0 rgba(255,238,208,0.5); white-space:nowrap;" style-hover="background:linear-gradient(135deg,#e6c98c,#c29a5c);">Записаться</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="top" style="position:relative; min-height:clamp(640px,94vh,960px); display:flex; align-items:flex-end; overflow:hidden;">
+      <div style="position:absolute; inset:0; background-image:url('assets/daria-v2.png'); background-size:cover; background-position:50% 30%;"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(16,12,8,0.5) 0%, rgba(16,12,8,0) 24%, rgba(16,12,8,0.48) 58%, rgba(16,12,8,0.97) 100%);"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(95deg, rgba(16,12,8,0.6) 0%, rgba(16,12,8,0.08) 50%, rgba(16,12,8,0) 70%);"></div>
+      <div style="position:relative; width:100%; max-width:1120px; margin:0 auto; padding:0 24px clamp(22px,3vw,40px);">
+        <h1 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(32px,5.2vw,62px); line-height:1.05; letter-spacing:-0.015em; background:linear-gradient(176deg,#fcf4e3,#ecd6ad 52%,#c8a061); -webkit-background-clip:text; background-clip:text; color:transparent; text-wrap:balance; margin:0; max-width:16ch;">Карты, которые возвращают тебя к&nbsp;себе</h1>
+        <p style="font-family:'PT Serif',serif; font-size:clamp(17px,1.5vw,21px); line-height:1.6; color:#dccbb4; margin:26px 0 0; max-width:32em;">Работаю на стыке карт и психологии. Нахожу не «что будет», а почему одно и то же повторяется снова и снова — в той же точке, с той же болью.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:36px;">
+          <a href="https://t.me/dar030" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:14px; letter-spacing:0.04em; font-weight:600; color:#1a130c; background:linear-gradient(135deg,#d8b878,#b0894f); padding:16px 30px; border-radius:2px; box-shadow:0 12px 34px rgba(180,120,52,0.45), inset 0 1px 0 rgba(255,238,208,0.55);" style-hover="background:linear-gradient(135deg,#e6c98c,#c29a5c);">Записаться на расклад</a>
+          <a href="https://tarologalekseevna-png.github.io/denkarta/" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:14px; letter-spacing:0.04em; font-weight:600; color:#f0e2c8; padding:16px 30px; border-radius:2px; border:1px solid rgba(220,190,140,0.5); background:rgba(20,15,10,0.4); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);" style-hover="border-color:rgba(220,190,140,0.85); background:rgba(40,30,18,0.55);">Твоя личная карта дня</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" style="scroll-margin-top:80px; width:100%; max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 24px;">
+      <div style="display:flex; flex-wrap:wrap; gap:clamp(28px,5vw,72px);">
+        <div style="flex:1 1 300px; min-width:260px;">
+          <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#b08d57; font-weight:600;">Обо мне</div>
+          <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,4.4vw,48px); line-height:1.1; letter-spacing:-0.01em; color:#f3eadd; margin:20px 0 0;">Меня зовут Дарья</h2>
+          <div style="margin-top:34px; display:flex; flex-direction:column; gap:18px;">
+            <div style="border-left:1px solid rgba(194,160,106,0.3); padding-left:18px;">
+              <div style="font-family:'Playfair Display',serif; font-size:24px; color:#e6d3b4;">с 2024</div>
+              <div style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#9d8c79; margin-top:4px;">практикую как таролог</div>
+            </div>
+            <div style="border-left:1px solid rgba(194,160,106,0.3); padding-left:18px;">
+              <div style="font-family:'Playfair Display',serif; font-size:24px; color:#e6d3b4;">с 2025</div>
+              <div style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#9d8c79; margin-top:4px;">психолог · диплом о проф. переподготовке</div>
+            </div>
+            <div style="border-left:1px solid rgba(194,160,106,0.3); padding-left:18px;">
+              <div style="font-family:'Playfair Display',serif; font-size:24px; color:#e6d3b4;">ЭОТ</div>
+              <div style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#9d8c79; margin-top:4px;">эмоционально-образная терапия</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1.5 1 380px; min-width:300px; display:flex; flex-direction:column; gap:22px;">
+          <p style="font-family:'PT Serif',serif; font-size:clamp(17px,1.5vw,20px); line-height:1.72; color:#c4b39e;">Таро вошло в мою жизнь не сразу. Когда-то мама делала мне расклад — а я слушала и думала: как-то поверхностно, хочется глубже, хочется понять по-настоящему. С того вечера и начался мой путь.</p>
+          <p style="font-family:'PT Serif',serif; font-size:clamp(17px,1.5vw,20px); line-height:1.72; color:#b6a692;">Я сама давала шансы одному и тому же человеку, держалась за отношения, где меня не выбирали, прошла абьюз и нарцисса. И именно карты помогли мне увидеть не «вернётся или нет», а <em style="color:#d8c4a4;">почему я снова и снова оказываюсь рядом с тем, кто меня не видит</em>. Какой крючок внутри на это реагирует — и что с ним делать.</p>
+          <p style="font-family:'PT Serif',serif; font-size:clamp(17px,1.5vw,20px); line-height:1.72; color:#b6a692;">Сегодня я не только таролог, но и психолог, и эмоционально-образный терапевт. Это позволяет мне работать не на уровне «звёзды говорят», а на уровне реальных причин — и помогать выйти из круга, а не просто узнать прогноз.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section id="approach" style="scroll-margin-top:80px; width:100%; max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 24px;">
+      <div style="text-align:center; max-width:36em; margin:0 auto;">
+        <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#b08d57; font-weight:600;">Подход</div>
+        <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,4.6vw,50px); line-height:1.1; letter-spacing:-0.01em; color:#f3eadd; margin:18px 0 0; text-wrap:balance;">Не предсказываю будущее — помогаю услышать себя</h2>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:clamp(36px,5vw,56px);">
+        <div style="flex:1 1 280px; min-width:250px; background:linear-gradient(165deg,#241b14,#16100a); border:1px solid rgba(200,165,110,0.2); border-radius:4px; padding:clamp(28px,3vw,40px); box-shadow:inset 0 1px 0 rgba(220,185,125,0.1), 0 18px 44px rgba(0,0,0,0.32);">
+          <div style="font-family:'Playfair Display',serif; font-size:40px; color:#caa463; line-height:1;">01</div>
+          <h3 style="font-family:'Playfair Display',serif; font-weight:500; font-size:23px; color:#ecdcc4; margin:20px 0 12px;">Никакой воды</h3>
+          <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.66; color:#ab9a85;">Только то, что реально можно применить уже сегодня. Без «звёзды говорят» и абстрактных предсказаний.</p>
+        </div>
+        <div style="flex:1 1 280px; min-width:250px; background:linear-gradient(165deg,#241b14,#16100a); border:1px solid rgba(200,165,110,0.2); border-radius:4px; padding:clamp(28px,3vw,40px); box-shadow:inset 0 1px 0 rgba(220,185,125,0.1), 0 18px 44px rgba(0,0,0,0.32);">
+          <div style="font-family:'Playfair Display',serif; font-size:40px; color:#caa463; line-height:1;">02</div>
+          <h3 style="font-family:'Playfair Display',serif; font-weight:500; font-size:23px; color:#ecdcc4; margin:20px 0 12px;">Карты + психология</h3>
+          <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.66; color:#ab9a85;">Нахожу не «что будет», а почему повторяется один и тот же сценарий. В той же точке. С той же болью.</p>
+        </div>
+        <div style="flex:1 1 280px; min-width:250px; background:linear-gradient(165deg,#241b14,#16100a); border:1px solid rgba(200,165,110,0.2); border-radius:4px; padding:clamp(28px,3vw,40px); box-shadow:inset 0 1px 0 rgba(220,185,125,0.1), 0 18px 44px rgba(0,0,0,0.32);">
+          <div style="font-family:'Playfair Display',serif; font-size:40px; color:#caa463; line-height:1;">03</div>
+          <h3 style="font-family:'Playfair Display',serif; font-weight:500; font-size:23px; color:#ecdcc4; margin:20px 0 12px;">Без готовых ответов</h3>
+          <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.66; color:#ab9a85;">Помогаю увидеть то, что ты уже знаешь — но боишься признать вслух. Уходишь не с гаданием, а с ясностью.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE TEST -->
+    <section id="test" style="scroll-margin-top:80px; width:100%; max-width:1120px; margin:0 auto; padding:clamp(20px,3vw,40px) 24px clamp(48px,7vw,96px);">
+      <div style="position:relative; overflow:hidden; background:linear-gradient(135deg,#2b2016,#160f09); border:1px solid rgba(200,165,110,0.24); border-radius:5px; padding:clamp(34px,5vw,64px); box-shadow:inset 0 1px 0 rgba(220,185,125,0.13), 0 30px 72px rgba(0,0,0,0.42);">
+        <div style="position:absolute; top:-40%; right:-8%; width:42%; height:180%; background:radial-gradient(circle, rgba(204,144,62,0.3), rgba(204,144,62,0) 68%); pointer-events:none;"></div>
+        <div style="position:relative; display:flex; flex-wrap:wrap; gap:clamp(24px,4vw,56px); align-items:center;">
+          <div style="flex:1 1 360px; min-width:280px;">
+            <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#caa463; font-weight:600;">Бесплатно</div>
+            <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(26px,3.6vw,42px); line-height:1.12; background:linear-gradient(176deg,#fcf4e3,#ecd6ad 52%,#c8a061); -webkit-background-clip:text; background-clip:text; color:transparent; margin:18px 0 0; text-wrap:balance;">Почему ситуация в отношениях не меняется?</h2>
+            <p style="font-family:'PT Serif',serif; font-size:clamp(16px,1.5vw,19px); line-height:1.66; color:#bdac96; margin:18px 0 0; max-width:32em;">Небольшой тест из 5 вопросов. В конце — чёткая расшифровка: что именно управляет твоими решениями в «таких» отношениях. Хороший повод заглянуть внутрь ещё до консультации.</p>
+          </div>
+          <div style="flex:0 1 auto;">
+            <a href="https://tarologalekseevna-png.github.io/test_tupik/" target="_blank" rel="noopener" style="display:inline-block; font-family:'Manrope',sans-serif; font-size:14px; letter-spacing:0.04em; font-weight:600; color:#1a130c; background:linear-gradient(135deg,#d8b878,#b0894f); padding:16px 32px; border-radius:2px; box-shadow:0 10px 30px rgba(180,120,52,0.34), inset 0 1px 0 rgba(255,238,208,0.55);" style-hover="background:linear-gradient(135deg,#e6c98c,#c29a5c);">Пройти тест бесплатно</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="scroll-margin-top:80px; width:100%; max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 24px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px;">
+        <div>
+          <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#b08d57; font-weight:600;">Услуги</div>
+          <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,4.6vw,50px); line-height:1.1; letter-spacing:-0.01em; color:#f3eadd; margin:18px 0 0;">Тарифы и форматы</h2>
+        </div>
+        <p style="font-family:'PT Serif',serif; font-size:16px; line-height:1.6; color:#9d8c79; max-width:24em;">Вопросы составляю под ваш запрос — без шаблонных схем из интернета. Формат ответа — голосовые сообщения.</p>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:clamp(36px,5vw,52px);">
+        <sc-for list="{{ services }}" as="service" hint-placeholder-count="4">
+          <div style="flex:1 1 440px; min-width:300px; position:relative; background:linear-gradient(160deg,#271d15,#140e08); border:1px solid rgba(200,165,110,0.2); border-radius:4px; padding:clamp(30px,3.4vw,44px); display:flex; flex-direction:column; box-shadow:inset 0 1px 0 rgba(220,185,125,0.1), 0 24px 60px rgba(0,0,0,0.4);" style-hover="border-color:rgba(200,165,110,0.5); box-shadow:inset 0 1px 0 rgba(220,185,125,0.16), 0 30px 72px rgba(0,0,0,0.52);">
+            <sc-if value="{{ service.badge }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute; top:clamp(30px,3.4vw,44px); right:clamp(30px,3.4vw,44px); font-family:'Manrope',sans-serif; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#caa463; border:1px solid rgba(194,160,106,0.45); padding:5px 11px; border-radius:2px;">{{ service.badge }}</div>
+            </sc-if>
+            <h3 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(26px,2.8vw,34px); line-height:1.12; color:#f1e6d4; margin:0; padding-right:90px;">{{ service.name }}</h3>
+            <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:16px; color:#b89a6a; margin-top:8px;">{{ service.subtitle }}</div>
+            <div style="height:1px; background:rgba(194,160,106,0.2); margin:24px 0;"></div>
+
+            <div style="font-family:'Manrope',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#8a7860; font-weight:600;">Запрос</div>
+            <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.6; color:#bdac96; margin:9px 0 22px;">{{ service.request }}</p>
+
+            <div style="font-family:'Manrope',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#8a7860; font-weight:600;">После консультации</div>
+            <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.6; color:#d3c2a8; margin:9px 0 22px;">{{ service.after }}</p>
+
+            <div style="font-family:'Manrope',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#8a7860; font-weight:600;">{{ service.formatLabel }}</div>
+            <sc-if value="{{ service.formatText }}" hint-placeholder-val="format text">
+              <p style="font-family:'PT Serif',serif; font-size:16px; line-height:1.55; color:#a99a85; margin:9px 0 0;">{{ service.formatText }}</p>
+            </sc-if>
+            <sc-if value="{{ service.chips }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0;">
+                <sc-for list="{{ service.chips }}" as="chip" hint-placeholder-count="5">
+                  <span style="font-family:'Manrope',sans-serif; font-size:12.5px; color:#c9b48f; border:1px solid rgba(194,160,106,0.32); padding:6px 12px; border-radius:2px;">{{ chip }}</span>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ service.formatNote }}" hint-placeholder-val="{{ false }}">
+              <p style="font-family:'PT Serif',serif; font-size:15.5px; color:#a99a85; margin:14px 0 0;">{{ service.formatNote }}</p>
+            </sc-if>
+
+            <div style="flex:1; min-height:24px;"></div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-top:28px; padding-top:24px; border-top:1px solid rgba(194,160,106,0.16);">
+              <div style="font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,44px); color:#f0e3cd; line-height:1;">{{ service.price }}</div>
+              <a href="https://t.me/dar030" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:13px; letter-spacing:0.04em; font-weight:600; color:#1a130c; background:linear-gradient(135deg,#d8b878,#b0894f); padding:12px 22px; border-radius:2px; box-shadow:0 8px 24px rgba(180,120,52,0.3), inset 0 1px 0 rgba(255,238,208,0.5); white-space:nowrap;" style-hover="background:linear-gradient(135deg,#e6c98c,#c29a5c);">Записаться</a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" style="scroll-margin-top:80px; width:100%; max-width:1120px; margin:0 auto; padding:clamp(48px,7vw,96px) 24px;">
+      <div style="text-align:center; max-width:34em; margin:0 auto;">
+        <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#b08d57; font-weight:600;">Отзывы</div>
+        <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,4.6vw,50px); line-height:1.1; color:#f3eadd; margin:18px 0 0; text-wrap:balance;">Слова тех, кто уже разобрался</h2>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:clamp(36px,5vw,52px);">
+        <sc-for list="{{ reviews }}" as="review" hint-placeholder-count="4">
+          <div style="flex:1 1 460px; min-width:300px; background:linear-gradient(160deg,#241b14,#140e08); border:1px solid rgba(200,165,110,0.18); border-radius:4px; padding:clamp(28px,3vw,40px); display:flex; flex-direction:column; box-shadow:inset 0 1px 0 rgba(220,185,125,0.09), 0 18px 46px rgba(0,0,0,0.34);">
+            <div style="font-family:'Playfair Display',serif; font-size:54px; color:rgba(194,160,106,0.35); line-height:0.6; height:28px;">“</div>
+            <p style="font-family:'PT Serif',serif; font-size:clamp(16.5px,1.5vw,19px); line-height:1.66; color:#d6c6ac; margin:0 0 22px;">{{ review.text }}</p>
+            <div style="flex:1;"></div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:1px; background:rgba(194,160,106,0.5);"></div>
+              <div>
+                <div style="font-family:'Manrope',sans-serif; font-size:13px; font-weight:600; color:#e3d2b6;">{{ review.author }}</div>
+                <div style="font-family:'Manrope',sans-serif; font-size:11.5px; letter-spacing:0.04em; color:#8f7d68;">{{ review.meta }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- CONSENT -->
+    <p style="width:100%; max-width:1120px; margin:0 auto; padding:0 24px clamp(8px,2vw,16px); text-align:center; font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.04em; color:#8f7d68;">Отзывы размещены только с согласия клиентов.</p>
+
+    <!-- FAQ -->
+    <section id="faq" style="scroll-margin-top:80px; width:100%; max-width:840px; margin:0 auto; padding:clamp(48px,7vw,96px) 24px;">
+      <div style="text-align:center;">
+        <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#b08d57; font-weight:600;">Вопросы</div>
+        <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,4.6vw,50px); line-height:1.1; color:#f3eadd; margin:18px 0 0;">Частые вопросы</h2>
+      </div>
+      <div style="margin-top:clamp(32px,4vw,48px); display:flex; flex-direction:column;">
+        <sc-for list="{{ faq }}" as="item" hint-placeholder-count="6">
+          <div style="border-bottom:1px solid rgba(194,160,106,0.16);">
+            <div onClick="{{ item.onClick }}" style="cursor:pointer; padding:22px 4px; display:flex; align-items:center; justify-content:space-between; gap:20px;">
+              <div style="font-family:'Playfair Display',serif; font-size:clamp(18px,2vw,22px); color:#ecdcc4;">{{ item.q }}</div>
+              <div style="font-family:'Manrope',sans-serif; font-size:22px; color:#b08d57; line-height:1; flex:none;">{{ item.sign }}</div>
+            </div>
+            <sc-if value="{{ item.isOpen }}" hint-placeholder-val="{{ false }}">
+              <p style="font-family:'PT Serif',serif; font-size:16.5px; line-height:1.7; color:#b6a692; padding:0 4px 26px; max-width:60em;">{{ item.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- CTA / FOOTER -->
+    <footer id="contact" style="scroll-margin-top:80px; position:relative; margin-top:clamp(40px,6vw,80px); border-top:1px solid rgba(194,160,106,0.18); background:linear-gradient(180deg,rgba(36,27,20,0.6),rgba(20,15,10,0.9));">
+      <div style="width:100%; max-width:1120px; margin:0 auto; padding:clamp(56px,8vw,96px) 24px;">
+        <div style="text-align:center; max-width:32em; margin:0 auto;">
+          <h2 style="font-family:'Playfair Display',serif; font-weight:500; font-size:clamp(30px,5vw,52px); line-height:1.08; background:linear-gradient(176deg,#fcf4e3,#ecd6ad 52%,#c8a061); -webkit-background-clip:text; background-clip:text; color:transparent; margin:0; text-wrap:balance;">Если ходишь по кругу — давай разберём вместе</h2>
+          <p style="font-family:'PT Serif',serif; font-size:18px; line-height:1.6; color:#b6a692; margin:24px 0 0;">Напишите «хочу расклад» или сразу опишите свой запрос. Я подскажу, какой формат подойдёт именно вам.</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:38px;">
+            <a href="https://t.me/dar030" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:14px; letter-spacing:0.04em; font-weight:600; color:#1a130c; background:linear-gradient(135deg,#d8b878,#b0894f); padding:16px 32px; border-radius:2px; box-shadow:0 10px 30px rgba(180,120,52,0.34), inset 0 1px 0 rgba(255,238,208,0.55);" style-hover="background:linear-gradient(135deg,#e6c98c,#c29a5c);">Написать в личные сообщения</a>
+            <a href="https://t.me/tarologichka_witch_bot" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:14px; letter-spacing:0.04em; font-weight:600; color:#e0cda8; padding:16px 32px; border-radius:2px; border:1px solid rgba(194,160,106,0.38);" style-hover="border-color:rgba(194,160,106,0.7); background:rgba(194,160,106,0.07);">Анонимный вопрос</a>
+          </div>
+        </div>
+
+        <div style="margin-top:clamp(48px,7vw,80px); padding-top:30px; border-top:1px solid rgba(194,160,106,0.14); display:flex; flex-wrap:wrap; gap:24px 28px; align-items:center; justify-content:space-between;">
+          <div style="font-family:'Manrope',sans-serif; font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:#8f7d68;">Дарья Косарева · Таролог-психолог</div>
+          <div style="display:flex; flex-wrap:wrap; gap:24px;">
+            <a href="https://t.me/tarodama" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#a3917c;" style-hover="color:#e7d7bf;">Канал «Тарологичка»</a>
+            <a href="https://tarologalekseevna-png.github.io/denkarta/" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#a3917c;" style-hover="color:#e7d7bf;">Карта дня</a>
+            <a href="https://tarologalekseevna-png.github.io/test_tupik/" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; letter-spacing:0.06em; color:#a3917c;" style-hover="color:#e7d7bf;">Бесплатный тест</a>
+          </div>
+        </div>
+        <div style="margin-top:22px; padding-top:22px; border-top:1px solid rgba(194,160,106,0.1); display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center;">
+          <span style="font-family:'Manrope',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#6f6151;">Документы</span>
+          <a href="https://disk.yandex.ru/i/er7E3PHG5l0KBA" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; color:#8f7d68;" style-hover="color:#cdb99c;">Политика конфиденциальности</a>
+          <a href="https://disk.yandex.ru/i/hxnZbUJQjLg5OQ" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; color:#8f7d68;" style-hover="color:#cdb99c;">Договор-оферта</a>
+          <a href="https://disk.yandex.ru/i/oJSbyTvknZpD_w" target="_blank" rel="noopener" style="font-family:'Manrope',sans-serif; font-size:12.5px; color:#8f7d68;" style-hover="color:#cdb99c;">Согласие на обработку данных</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#14100b"/>
+  <rect x="152" y="112" width="96" height="150" rx="8" fill="none" stroke="#c8a061" stroke-width="4"/>
+  <path d="M214 150 a30 30 0 1 0 0 58 a23 23 0 1 1 0 -58 Z" fill="#c8a061"/>
+  <circle cx="200" cy="132" r="3" fill="#c8a061"/>
+  <circle cx="178" cy="244" r="3" fill="#c8a061"/>
+  <text x="200" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#e8d3ab">Дарья</text>
+  <text x="200" y="352" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="3" fill="#9a8568">ТАРОЛОГ</text>
+</svg>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { openFaq: 0 };
+
+  get _services() {
+    return [
+      {
+        name: '«Ясность за 30 минут»',
+        subtitle: 'Экспресс-расклад',
+        badge: '',
+        request: 'Один вопрос крутится по кругу — написать или нет, ждать или отпустить. Ты уже устала думать. Хочется просто понять.',
+        after: 'Чёткий ответ на свой вопрос + понимаешь, что за ним стоит внутри тебя. Уходишь не с гаданием, а с ориентиром.',
+        formatLabel: 'Формат',
+        formatText: 'Расклад на 1 вопрос · голосовые сообщения · 1 психологический инсайт',
+        chips: null,
+        formatNote: '',
+        price: '1 500 ₽',
+      },
+      {
+        name: '«Разблокировка»',
+        subtitle: 'Полная диагностика отношений',
+        badge: 'Флагман',
+        request: 'Мужчины разные — сценарий один и тот же. Снова ждёшь, снова не выбрана, снова непонятно почему. Ты чувствуешь: дело не в них.',
+        after: 'Находим, что внутри тебя запускает этот круг. Блоки, страхи, крепления. Уходишь с пониманием — и с конкретными шагами.',
+        formatLabel: 'Формат',
+        formatText: 'Расклад 10–12 карт · голосовые сообщения · резюме текстом · 1–2 практических шага',
+        chips: null,
+        formatNote: '',
+        price: '3 000 ₽',
+      },
+      {
+        name: '«Навигатор месяца»',
+        subtitle: 'Ежемесячный расклад по сферам жизни',
+        badge: '',
+        request: 'Каждый новый месяц начинается как-то вслепую. Не знаешь, на что опереться, что отпустить и куда смотреть.',
+        after: 'Входишь в месяц с пониманием — что важно, где твой ресурс, что стоит отпустить. Не предсказание — навигация.',
+        formatLabel: 'Формат · 5 зон',
+        formatText: '',
+        chips: ['Отношения', 'Состояние', 'Деньги', 'Что отпустить', 'На что опереться'],
+        formatNote: 'Голосовые сообщения',
+        price: '1 500 ₽ / мес',
+      },
+      {
+        name: '«Год, который уже написан»',
+        subtitle: 'Годовой расклад',
+        badge: 'Премиум',
+        request: 'Стоишь на пороге нового этапа — и хочется войти в него не наугад. Понять, что впереди, и как ты хочешь это прожить.',
+        after: 'Полная карта года — по месяцам и сферам. Точки роста, где притормозить, и твой главный внутренний вопрос этого года.',
+        formatLabel: 'Формат',
+        formatText: '12 месяцев + тема года · голосовые сообщения · резюме текстом · 1 вопрос после разбора',
+        chips: null,
+        formatNote: '',
+        price: '6 000 ₽',
+      },
+    ];
+  }
+
+  get _reviews() {
+    return [
+      { text: 'Дарья, здравствуйте! Я очень рад, что наткнулся на ваш профиль. Ваш ответ расставил всё по полочкам. Я всё-таки добился встречи и вывел её на разговор. Ваш расклад подтвердился. Разошлись мы мирно. Ещё раз спасибо!', author: 'Клиентка', meta: 'анонимный отзыв' },
+      { text: 'Охренеть… Вы прям всё правильно сказали, я сама уже давно догадывалась об этом, но вот сейчас вы подтвердили… Я немного в шоке.', author: 'Клиентка', meta: 'анонимный отзыв' },
+      { text: 'Блин… Я в таком шоке. Вы всё-всё-всё правильно сказали, всё правда. Спасибо вам огромное. Я так рада, что вас нашла. Искренне благодарю ❤', author: 'Клиентка', meta: 'анонимный отзыв' },
+      { text: 'Спасибо вам огромное! Вы так мне помогли, многое открылось для меня, аж мурашки по коже побежали от таких слов.', author: 'Клиентка', meta: 'анонимный отзыв' },
+    ];
+  }
+
+  get _faqData() {
+    return [
+      { q: 'В каком формате проходит консультация?', a: 'Расклад на Таро — в формате голосовых сообщений с подробным разбором запроса. Психологическая консультация — онлайн, через вебинарную комнату. Онлайн-формат для Таро тоже возможен, по отдельной договорённости.' },
+      { q: 'Как записаться?', a: 'Напишите мне в Telegram — можно просто «хочу расклад» или сразу опишите запрос, который хотите разобрать. Кнопки «Записаться» есть в шапке и внизу страницы.' },
+      { q: 'Что нужно перед работой?', a: 'Главное — краткое описание ситуации сейчас, чтобы в картах я могла проследить нужные связки именно под вас. Иногда требуется имя или фото, но сейчас прошу это редко.' },
+      { q: 'Сколько ждать ответа?', a: 'В обычном режиме разбираю и оформляю запрос за 2–3 дня. В загруженные периоды запись может быть на 1–2 недели вперёд.' },
+      { q: 'С какими запросами вы работаете?', a: 'Моя главная экспертиза — отношения: я сама прошла отношения и с абьюзером, и с нарциссом. Также работаю с темами работы и карьеры, а в ближайший год — с темой предназначения.' },
+      { q: 'Можно после расклада пойти в терапию?', a: 'Да. Если в ходе разбора на картах поймёте, что хотите проработать ситуацию глубже с психологом — буду рада помочь.' },
+    ];
+  }
+
+  renderVals() {
+    const faq = this._faqData.map((f, i) => {
+      const isOpen = this.state.openFaq === i;
+      return {
+        ...f,
+        isOpen,
+        sign: isOpen ? '−' : '+',
+        onClick: () => this.setState({ openFaq: isOpen ? -1 : i }),
+      };
+    });
+    return {
+      services: this._services,
+      reviews: this._reviews,
+      faq,
+    };
+  }
+}
+</script>
+</body>
+</html>
